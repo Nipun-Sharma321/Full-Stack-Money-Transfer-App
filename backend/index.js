@@ -8,7 +8,7 @@ const accountRoutes = require("./routes/accountRoutes");
 // Middleware
 app.use(
   cors({
-    origin: "*",
+    origin: "https://full-stack-money-transfer-app.vercel.app",
     credentials: true,
   })
 );
