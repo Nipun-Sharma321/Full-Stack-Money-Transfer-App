@@ -3,12 +3,12 @@ const app = express();
 const cors = require("cors");
 const userRoutes = require("./routes/userRoutes");
 const accountRoutes = require("./routes/accountRoutes");
-const { authLimiter, transferLimiter } = require("./middlewares/rateLimit");
+// const { authLimiter, transferLimiter } = require("./middlewares/rateLimit");
 
 // Middleware
 app.use(
   cors({
-    origin: "https://payments-app-dusky.vercel.app",
+    origin: "*",
     credentials: true,
   })
 );
@@ -41,8 +41,8 @@ app.get("/", (req, res) => {
 });
 
 // Apply rate limiting to routes
-app.use("/api/v1/user", authLimiter);
-app.use("/api/v1/account", transferLimiter);
+// app.use("/api/v1/user", authLimiter);
+// app.use("/api/v1/account", transferLimiter);
 
 // Routes
 app.use("/api/v1/user", userRoutes);

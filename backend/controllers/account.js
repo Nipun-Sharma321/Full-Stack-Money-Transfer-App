@@ -45,7 +45,7 @@ exports.transferBalance = async (req, res) => {
     }
 
     // Check if amount is valid
-    if (amount <= 0 || !Number.isFinite(amount)) {
+    if (amount <= 0 ) {
       return res.status(400).json({ 
         success: false,
         message: "Amount must be a positive number" 
